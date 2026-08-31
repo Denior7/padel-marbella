@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gonzalo Colón — Clases de pádel a domicilio en Marbella</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --court: #1C4E5C;
+    --court-dark: #123640;
+    --sand: #EDE3D0;
+    --chalk: #FAF8F3;
+    --ball: #C9D94B;
+    --ink: #20262A;
+    --ink-soft: #4B5559;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.55;
+  }
+  h1,h2,h3, .display{
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 0.92;
+    margin: 0;
+  }
+  a{ color: inherit; }
+  .wrap{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* NAV */
+  nav.wrap{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .brand{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:700;
+    font-size: 22px;
+  }
+  nav a.cta-small{
+    background: var(--court);
+    color: var(--chalk);
+    padding: 10px 20px;
+    text-decoration:none;
+    font-weight:600;
+    font-size: 14px;
+  }
+
+  /* HERO */
+  header.hero{
+    padding-top: 40px;
+    padding-bottom: 90px;
+    position: relative;
+  }
+  .hero h1{
+    font-size: clamp(52px, 9vw, 108px);
+    max-width: 780px;
+  }
+  .hero .accent{ color: var(--court); }
+  .hero p.lede{
+    max-width: 460px;
+    font-size: 19px;
+    color: var(--ink-soft);
+    margin-top: 28px;
+  }
+  .serve-line{
+    position: relative;
+    margin-top: 56px;
+    height: 3px;
+    background: var(--ink);
+  }
+  .serve-line::before{
+    content: "LÍNEA DE SAQUE";
+    position:absolute;
+    top: -26px;
+    left: 0;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+  }
+  .serve-line::after{
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -14px;
+    width: 3px;
+    height: 30px;
+    background: var(--ink);
+  }
+  .hero-cta-row{
+    display:flex;
+    gap: 18px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  .btn-primary{
+    background: var(--court);
+    color: var(--chalk);
+    text-decoration:none;
+    padding: 16px 30px;
+    font-weight: 600;
+    font-size: 16px;
+    display:inline-block;
+  }
+  .btn-ghost{
+    border: 2px solid var(--ink);
+    text-decoration:none;
+    color: var(--ink);
+    padding: 14px 28px;
+    font-weight: 600;
+    font-size: 16px;
+    display:inline-block;
+  }
+
+  /* SECTION: A DOMICILIO */
+  section.court-band{
+    background: var(--court);
+    color: var(--chalk);
+    padding: 80px 0;
+  }
+  .split{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+  section.court-band h2{
+    font-size: clamp(34px, 5vw, 54px);
+    color: var(--ball);
+  }
+  .court-band p{
+    color: #DCE8EA;
+    font-size: 17px;
+    margin-top: 18px;
+    max-width: 440px;
+  }
+  .steps{
+    list-style:none;
+    margin: 0;
+    padding: 0;
+  }
+  .steps li{
+    display:flex;
+    gap: 22px;
+    padding: 22px 0;
+    border-top: 1px solid rgba(250,248,243,0.25);
+  }
+  .steps li:last-child{ border-bottom: 1px solid rgba(250,248,243,0.25); }
+  .steps .num{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size: 30px;
+    color: var(--ball);
+    min-width: 44px;
+  }
+  .steps .step-text strong{
+    display:block;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  .steps .step-text span{
+    color: #C7D6D8;
+    font-size: 15px;
+  }
+
+  /* NIVELES */
+  section.niveles{
+    padding: 90px 0;
+  }
+  section.niveles h2{
+    font-size: clamp(34px, 5vw, 54px);
+    max-width: 620px;
+  }
+  .niveles-intro{
+    max-width: 500px;
+    color: var(--ink-soft);
+    font-size: 17px;
+    margin-top: 18px;
+  }
+  .niveles-row{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 56px;
+    border-top: 3px solid var(--ink);
+  }
+  .nivel-col{
+    padding: 26px 22px 0 0;
+    border-right: 1px solid rgba(32,38,42,0.15);
+  }
+  .nivel-col:last-child{ border-right:none; padding-right:0; }
+  .nivel-col h3{
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  .nivel-col p{
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin:0;
+  }
+
+  /* SOBRE GONZALO */
+  section.sobre{
+    background: var(--chalk);
+    padding: 90px 0;
+    border-top: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+  }
+  .sobre-grid{
+    display:grid;
+    grid-template-columns: 0.9fr 1.4fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .sobre-grid h2{
+    font-size: clamp(30px, 4.5vw, 46px);
+  }
+  .sobre-grid .role{
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+    max-width: 220px;
+  }
+  .sobre-text p{
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+  .sobre-text p + p{ margin-top: 16px; }
+
+  /* CONTACTO */
+  section.contacto{
+    padding: 90px 0 110px;
+  }
+  .contacto-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+  section.contacto h2{
+    font-size: clamp(34px, 5vw, 54px);
+  }
+  section.contacto .zona{
+    margin-top: 20px;
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 380px;
+  }
+  form{
+    display:flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  label{
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+    display:block;
+    margin-bottom: 6px;
+  }
+  input, select, textarea{
+    width:100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--ink);
+    padding: 10px 2px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  input:focus, select:focus, textarea:focus{
+    outline: none;
+    border-bottom-color: var(--court);
+  }
+  textarea{ resize: vertical; min-height: 90px; }
+  button.submit{
+    align-self: flex-start;
+    background: var(--ink);
+    color: var(--chalk);
+    border: none;
+    padding: 16px 32px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  button.submit:hover{ background: var(--court); }
+  .form-note{
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 14px;
+  }
+  .confirm-msg{
+    display:none;
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: var(--ball);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  footer{
+    background: var(--ink);
+    color: var(--chalk);
+    padding: 40px 0;
+  }
+  footer .wrap{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 14px;
+    color: #B9C0C2;
+  }
+  footer .brand-foot{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:700;
+    font-size: 20px;
+    color: var(--chalk);
+  }
+
+  @media (max-width: 800px){
+    .split, .sobre-grid, .contacto-grid{ grid-template-columns: 1fr; }
+    .niveles-row{ grid-template-columns: 1fr 1fr; row-gap: 30px; }
+    .nivel-col{ border-right:none; padding-right:0; }
+    nav.wrap{ padding-top:20px; padding-bottom:20px; }
+  }
+  @media (max-width: 480px){
+    .niveles-row{ grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="wrap">
+  <div class="brand">GONZALO COLÓN · PÁDEL</div>
+  <a class="cta-small" href="#contacto">Reservar clase</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Pádel<br><span class="accent">a tu pista.</span></h1>
+    <p class="lede">Clases privadas en Marbella. Yo llevo las palas, la experiencia y la paciencia — tú solo reservas la pista.</p>
+    <div class="serve-line"></div>
+    <div class="hero-cta-row">
+      <a class="btn-primary" href="#contacto">Pedir una clase</a>
+      <a class="btn-ghost" href="#como-funciona">Cómo funciona</a>
+    </div>
+  </div>
+</header>
+
+<section class="court-band" id="como-funciona">
+  <div class="wrap split">
+    <div>
+      <h2>Sin pista propia,<br>sin problema.</h2>
+      <p>Doy clase donde tú ya juegas: tu club, la pista del urbanización o cualquier instalación en Marbella y alrededores. Tú reservas la pista, yo me presento con el material.</p>
+    </div>
+    <ul class="steps">
+      <li>
+        <span class="num">01</span>
+        <span class="step-text"><strong>Reservas la pista</strong><span>En tu club habitual o donde te venga mejor.</span></span>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <span class="step-text"><strong>Me dices hora y lugar</strong><span>A través del formulario, en menos de un minuto.</span></span>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <span class="step-text"><strong>Yo llego con el material</strong><span>Palas de préstamo disponibles si las necesitas.</span></span>
+      </li>
+      <li>
+        <span class="num">04</span>
+        <span class="step-text"><strong>Jugamos y mejoramos</strong><span>Sesión adaptada a tu nivel de ese día.</span></span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="niveles">
+  <div class="wrap">
+    <h2>Todos los niveles, cada uno con su plan.</h2>
+    <p class="niveles-intro">No hay un único método: la clase se adapta a lo que sabes hacer hoy, no a una plantilla.</p>
+    <div class="niveles-row">
+      <div class="nivel-col">
+        <h3>Iniciación</h3>
+        <p>Técnica de pala, posición en pista y las reglas que de verdad importan para empezar a jugar puntos.</p>
+      </div>
+      <div class="nivel-col">
+        <h3>Intermedio</h3>
+        <p>Consistencia, colocación en la red y lectura del juego para dejar de improvisar cada punto.</p>
+      </div>
+      <div class="nivel-col">
+        <h3>Avanzado</h3>
+        <p>Táctica de pareja, remates, víboras y el detalle fino que separa un buen partido de uno bueno de verdad.</p>
+      </div>
+      <div class="nivel-col">
+        <h3>Grupos y parejas</h3>
+        <p>Clases para dos o cuatro personas que quieren entrenar juntas, al ritmo del grupo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sobre">
+  <div class="wrap sobre-grid">
+    <div>
+      <h2>Gonzalo Colón</h2>
+      <p class="role">Profesor de pádel · Marbella</p>
+    </div>
+    <div class="sobre-text">
+      <p>Doy clases privadas de pádel desde hace años, siempre con el mismo enfoque: menos teoría, más pelotas jugadas. Cada sesión se piensa para la persona que tengo delante, no para un temario fijo.</p>
+      <p>Trabajo a domicilio en Marbella y alrededores, así que la única gestión de tu parte es reservar la pista donde prefieras jugar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="wrap contacto-grid">
+    <div>
+      <h2>Reserva tu clase.</h2>
+      <p class="zona">Zona de desplazamiento: Marbella y alrededores. Rellena el formulario y te contesto para cuadrar día, hora y pista.</p>
+    </div>
+    <div>
+      <form id="contact-form">
+        <div>
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required>
+        </div>
+        <div>
+          <label for="telefono">Teléfono o email</label>
+          <input type="text" id="telefono" name="telefono" required>
+        </div>
+        <div>
+          <label for="nivel">Nivel</label>
+          <select id="nivel" name="nivel">
+            <option>Iniciación</option>
+            <option>Intermedio</option>
+            <option>Avanzado</option>
+            <option>No lo sé todavía</option>
+          </select>
+        </div>
+        <div>
+          <label for="mensaje">Pista y horario preferido</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Ej: Club X, martes por la tarde"></textarea>
+        </div>
+        <button type="submit" class="submit">Enviar solicitud</button>
+        <p class="form-note">* Este formulario es de demostración: aún no está conectado a un email. En cuanto tengas tu correo de contacto listo, se puede enlazar para recibir los mensajes.</p>
+        <div class="confirm-msg" id="confirm-msg">¡Gracias! En cuanto conectemos el formulario a tu email, aquí llegarán las solicitudes.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand-foot">GONZALO COLÓN · PÁDEL</div>
+    <div>Clases privadas a domicilio — Marbella</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('confirm-msg').style.display = 'block';
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
